@@ -10,8 +10,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useI18n } from '../contexts/I18nContext';
 import { useTheme } from '../contexts/ThemeContext';
 
-import type { ColorScheme } from '../themes/colors';
 import type { Layer, LayerTransform } from './ImageCanvas';
+import type { ColorScheme } from '../themes/colors';
 
 type Props = {
   visible: boolean;
@@ -521,6 +521,29 @@ const LayersBottomSheet = ({
 
                 {isSelected && (
                   <View style={{ width: '100%', marginTop: 12, gap: 12 }}>
+                    <Pressable
+                      onPress={() => onUpdateLayerTransform(layer.id, { flipX: !layer.transform.flipX })}
+                      accessibilityLabel={t('flipLayer')}
+                      style={({ pressed }) => [
+                        {
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: 8,
+                          paddingVertical: 10,
+                          borderRadius: 10,
+                          borderWidth: 1,
+                          borderColor: layer.transform.flipX ? theme.primary : theme.border,
+                          backgroundColor: layer.transform.flipX ? theme.primary + '22' : theme.background,
+                          opacity: pressed ? 0.8 : 1,
+                        },
+                      ]}
+                    >
+                      <MaterialCommunityIcons name='flip-horizontal' size={18} color={layer.transform.flipX ? theme.primary : theme.text} />
+                      <Text style={{ color: layer.transform.flipX ? theme.primary : theme.text, fontSize: 14, fontWeight: '600' }}>
+                        {t('flipLayer')}
+                      </Text>
+                    </Pressable>
                     <LayerControlSlider
                       label={t('size')}
                       displayValue={`${Math.round(layer.transform.scale * 100)}%`}

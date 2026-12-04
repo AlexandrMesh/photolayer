@@ -7,8 +7,7 @@ import { Stack } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { initAdsForNetwork } from '@/ads/initAds';
-import { resolveAdNetwork } from '@/ads/resolveAdNetwork';
+import { initAds } from '@/ads/initAds';
 import BannerAd from '@/components/BannerAd';
 import { I18nProvider } from '@/contexts/I18nContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
@@ -19,7 +18,7 @@ const RootLayout = () => {
   useEffect(() => {
     if (Constants.appOwnership === 'expo') return;
     const t = setTimeout(() => {
-      initAdsForNetwork(resolveAdNetwork());
+      initAds();
     }, 400);
     return () => clearTimeout(t);
   }, []);
@@ -30,8 +29,8 @@ const RootLayout = () => {
         <GestureHandlerRootView style={{ flex: 1 }}>
           <View style={{ flex: 1 }}>
             <Stack>
-              <Stack.Screen name="index" options={{ headerShown: false }} />
-              <Stack.Screen name="settings" options={{ headerShown: false }} />
+              <Stack.Screen name='index' options={{ headerShown: false }} />
+              <Stack.Screen name='settings' options={{ headerShown: false }} />
             </Stack>
           </View>
           <View style={{ paddingBottom: insets.bottom }}>

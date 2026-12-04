@@ -10,15 +10,27 @@ Pick **Photography** in Play Console (photo layers / overlay editor).
 
 ```xml
 <en-US>
-[Update] System photo picker for overlays, plus share and duplicate layers — compose collages without broad gallery access.
+[Update] Flip any overlay left to right, then save a photo collage so stickers and logos face the right way. Smoother launch.
 </en-US>
 
 <ru-RU>
-[Обновление] Системный picker для слоёв, плюс шаринг и дублирование — коллажи без широкого доступа к галерее.
+[Обновление] Отразите слой по горизонтали и сохраните коллаж — стикеры и наложение фото смотрят в нужную сторону. Стабильнее запуск.
 </ru-RU>
 ```
 
 ## What’s new history
+
+### 1.0.4 — 2026-12-04
+
+```xml
+<en-US>
+[Update] Flip any overlay left to right, then save a photo collage so stickers and logos face the right way. Smoother launch.
+</en-US>
+
+<ru-RU>
+[Обновление] Отразите слой по горизонтали и сохраните коллаж — стикеры и наложение фото смотрят в нужную сторону. Стабильнее запуск.
+</ru-RU>
+```
 
 ### 1.0.3 — 2026-11-07
 

@@ -16,6 +16,8 @@ export type LayerTransform = {
   scale: number;
   rotation: number;
   opacity: number;
+  /** Mirror the overlay left-right. Omitted means not flipped. */
+  flipX?: boolean;
 };
 
 export type Layer = {
@@ -210,7 +212,12 @@ const LayerDisplay = ({
   onRemoveLayer,
 }: LayerDisplayProps) => {
   const layerOpacity = typeof layer.transform.opacity === 'number' ? layer.transform.opacity : 1;
-  const layerImageStyle: ImageStyle = { width: '100%', height: '100%', opacity: layerOpacity };
+  const layerImageStyle: ImageStyle = {
+    width: '100%',
+    height: '100%',
+    opacity: layerOpacity,
+    transform: layer.transform.flipX ? [{ scaleX: -1 }] : undefined,
+  };
 
   const animatedStyle = useAnimatedStyle(() => {
     if (!layerSize?.width || !layerSize?.height) {
@@ -1165,9 +1172,14 @@ const ImageCanvas = forwardRef<ImageCanvasHandle, Props>(
             const paint = Skia.Paint();
             paint.setAlphaf(layer.transform.opacity ?? 1);
 
-            // Apply rotation around center
+            // Flip the bitmap, then rotate — same order as the on-screen preview.
             canvas.save();
             canvas.rotate(layer.transform.rotation, centerX, centerY);
+            if (layer.transform.flipX) {
+              canvas.translate(centerX, centerY);
+              canvas.scale(-1, 1);
+              canvas.translate(-centerX, -centerY);
+            }
 
             // Draw layer
             const srcRect = Skia.XYWHRect(0, 0, layerImage.width(), layerImage.height());

@@ -43,7 +43,7 @@ export default {
   checkForUpdates: 'Check for updates',
   updateNow: 'Update now (if available)',
   updatesTitle: 'App update',
-  updatesDescription: 'Current version: 1.0.2. Check for updates below.',
+  updatesDescription: 'Check whether a newer version is available.',
   check: 'Check',
   update: 'Update',
   updateAvailable: 'Update available!',
@@ -57,4 +57,5 @@ export default {
   opacity: 'Opacity',
   size: 'Size',
   angle: 'Angle',
+  flipLayer: 'Flip',
 };

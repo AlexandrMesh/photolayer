@@ -43,7 +43,7 @@ export default {
   checkForUpdates: 'Проверить обновления',
   updateNow: 'Обновить сейчас (если доступно)',
   updatesTitle: 'Обновление приложения',
-  updatesDescription: 'Текущая версия: 1.0.2. Проверьте обновления ниже.',
+  updatesDescription: 'Проверьте, есть ли более новая версия.',
   check: 'Проверить',
   update: 'Обновить',
   updateAvailable: 'Доступно обновление!',
@@ -57,4 +57,5 @@ export default {
   opacity: 'Прозрачность',
   size: 'Размер',
   angle: 'Угол',
+  flipLayer: 'Отразить',
 };

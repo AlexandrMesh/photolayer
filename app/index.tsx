@@ -9,6 +9,7 @@ import * as Sharing from 'expo-sharing';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 
+import { scheduleInterstitialPreload, maybeInterstitialAfterSave } from '../ads/saveInterstitial';
 import Header from '../components/Header';
 import ImageCanvas, { ImageCanvasHandle, type Layer, type LayerTransform } from '../components/ImageCanvas';
 import LayersBottomSheet from '../components/LayersBottomSheet';
@@ -35,6 +36,8 @@ const Index = () => {
   useEffect(() => {
     checkAndMaybeUpdate({ flexible: true }).catch(() => {});
   }, []);
+
+  useEffect(() => scheduleInterstitialPreload(), []);
 
   const pickBaseImage = async () => {
     if (picking) return;
@@ -79,7 +82,7 @@ const Index = () => {
         const newLayer: Layer = {
           id: `layer-${Date.now()}-${Math.random()}`,
           uri: result.assets[0].uri,
-          transform: { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 },
+          transform: { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, flipX: false },
         };
         setLayers((prev) => [...prev, newLayer]);
         setSelectedLayerId(newLayer.id);
@@ -154,6 +157,8 @@ const Index = () => {
         position: 'top',
         visibilityTime: 3000,
       });
+      setSaving(false);
+      await maybeInterstitialAfterSave();
     } catch (error) {
       Toast.show({
         type: 'error',
@@ -264,9 +269,7 @@ const Index = () => {
               >
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                   <MaterialCommunityIcons name='share-variant-outline' size={20} color={theme.primary} />
-                  <Text style={{ color: theme.primary, fontSize: 16, fontWeight: '600' }}>
-                    {sharing ? t('sharing') : t('share')}
-                  </Text>
+                  <Text style={{ color: theme.primary, fontSize: 16, fontWeight: '600' }}>{sharing ? t('sharing') : t('share')}</Text>
                 </View>
               </Pressable>
               <Pressable
@@ -287,9 +290,7 @@ const Index = () => {
               >
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                   <MaterialCommunityIcons name='content-save-outline' size={20} color='white' />
-                  <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>
-                    {saving ? t('saving') : t('save')}
-                  </Text>
+                  <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>{saving ? t('saving') : t('save')}</Text>
                 </View>
               </Pressable>
             </View>
@@ -354,9 +355,7 @@ const Index = () => {
             }}
           >
             <ActivityIndicator size='large' color={theme.primary} />
-            <Text style={{ color: theme.text, fontSize: 16, fontWeight: '500' }}>
-              {sharing ? t('sharing') : t('saving')}
-            </Text>
+            <Text style={{ color: theme.text, fontSize: 16, fontWeight: '500' }}>{sharing ? t('sharing') : t('saving')}</Text>
           </View>
         </View>
       )}

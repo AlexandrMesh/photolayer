@@ -28,7 +28,7 @@ const Settings = () => {
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [checkResult, setCheckResult] = useState<string | null>(null);
 
-  const appVersion = Constants.expoConfig?.version ?? '1.0.2';
+  const appVersion = Constants.nativeAppVersion ?? Constants.expoConfig?.version ?? '';
 
   const handleFeedback = () => {
     const email = 'mobileemailap@gmail.com';

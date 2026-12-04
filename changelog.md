@@ -2,6 +2,15 @@
 
 ## photolayer / Layers
 
+## 1.0.4
+
+###### 2026-12-04
+
+- [New] Flip a selected overlay left-right (preview and saved PNG)
+- [Ads] Yandex Mobile Ads `8.7.0` only; interstitial `R-M-18722257-2` after a successful save (120s cooldown); removed Appodeal
+- [Config] `withYandexAdsMaven` (`maven.yandex.net`), `withOptionalHardwareFeatures`, R8 minify + resource shrink
+- [Note] Native rebuild required (SDK, plugins, R8). No EAS build in this change.
+
 ## 1.0.3
 
 ###### 2026-11-07
