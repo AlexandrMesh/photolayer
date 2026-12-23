@@ -10,15 +10,35 @@ Pick **Photography** in Play Console (photo layers / overlay editor).
 
 ```xml
 <en-US>
-[Update] Flip any overlay left to right, then save a photo collage so stickers and logos face the right way. Smoother launch.
+[Update]
+• Hide a layer: tuck any overlay away without deleting it, then save or share the photo collage.
+• Room to work: Share, Save, and Layers now sit in one compact row so the canvas stays larger.
 </en-US>
 
 <ru-RU>
-[Обновление] Отразите слой по горизонтали и сохраните коллаж — стикеры и наложение фото смотрят в нужную сторону. Стабильнее запуск.
+[Обновление]
+• Скрыть слой: уберите наложение с холста, не удаляя его, и сохраните или отправьте коллаж.
+• Больше места: Поделиться, Сохранить и Слои стоят в одном компактном ряду — фото остаётся крупнее.
 </ru-RU>
 ```
 
 ## What’s new history
+
+### 1.0.5 — 2026-12-23
+
+```xml
+<en-US>
+[Update]
+• Hide a layer: tuck any overlay away without deleting it, then save or share the photo collage.
+• Room to work: Share, Save, and Layers now sit in one compact row so the canvas stays larger.
+</en-US>
+
+<ru-RU>
+[Обновление]
+• Скрыть слой: уберите наложение с холста, не удаляя его, и сохраните или отправьте коллаж.
+• Больше места: Поделиться, Сохранить и Слои стоят в одном компактном ряду — фото остаётся крупнее.
+</ru-RU>
+```
 
 ### 1.0.4 — 2026-12-04
 

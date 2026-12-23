@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { initAds } from '@/ads/initAds';
 import BannerAd from '@/components/BannerAd';
+import { ScreenshotBootstrap } from '@/components/ScreenshotBootstrap';
 import { I18nProvider } from '@/contexts/I18nContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 
@@ -27,6 +28,7 @@ const RootLayout = () => {
     <ThemeProvider>
       <I18nProvider>
         <GestureHandlerRootView style={{ flex: 1 }}>
+          <ScreenshotBootstrap />
           <View style={{ flex: 1 }}>
             <Stack>
               <Stack.Screen name='index' options={{ headerShown: false }} />

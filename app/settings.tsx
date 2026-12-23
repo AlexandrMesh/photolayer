@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native';
 
 import { Ionicons } from '@expo/vector-icons';
-import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -13,6 +12,7 @@ import SettingItem from '../components/SettingItem';
 import ThemeSelector from '../components/ThemeSelector';
 import { useI18n } from '../contexts/I18nContext';
 import { useTheme } from '../contexts/ThemeContext';
+import { getAppVersion } from '../utils/appVersion';
 import { checkUpdateAvailable, startFlexibleUpdate } from '../utils/inAppUpdate';
 
 const Settings = () => {
@@ -28,7 +28,7 @@ const Settings = () => {
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [checkResult, setCheckResult] = useState<string | null>(null);
 
-  const appVersion = Constants.nativeAppVersion ?? Constants.expoConfig?.version ?? '';
+  const appVersion = getAppVersion();
 
   const handleFeedback = () => {
     const email = 'mobileemailap@gmail.com';
@@ -61,6 +61,8 @@ const Settings = () => {
         return t('russian');
       case 'en':
         return t('english');
+      case 'tr':
+        return t('turkish');
       case 'auto':
         return t('auto');
       default:
@@ -73,7 +75,7 @@ const Settings = () => {
     setShowThemeModal(false);
   };
 
-  const handleLanguageSelect = (lang: 'auto' | 'en' | 'ru') => {
+  const handleLanguageSelect = (lang: 'auto' | 'en' | 'ru' | 'tr') => {
     setLanguage(lang);
     setShowLanguageModal(false);
   };

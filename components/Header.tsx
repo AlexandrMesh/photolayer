@@ -11,7 +11,6 @@ type HeaderProps = {
   onSettingsPress: () => void;
 };
 
-// test
 const Header: React.FC<HeaderProps> = ({ onSettingsPress }) => {
   const { theme } = useTheme();
   const { t } = useI18n();

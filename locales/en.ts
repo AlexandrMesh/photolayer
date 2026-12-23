@@ -1,4 +1,4 @@
-export default {
+const en = {
   appName: 'Layers',
   basePhoto: 'Base photo',
   addBasePhoto: 'Add base photo',
@@ -22,8 +22,13 @@ export default {
   saving: 'Saving…',
   saved: 'Saved',
   savedMessage: 'Image saved to gallery.',
+  saveFailed: 'Could not save the image',
+  error: 'Error',
   duplicateLayer: 'Duplicate',
   layerDuplicated: 'Layer duplicated',
+  hideLayer: 'Hide',
+  showLayer: 'Show',
+  layerHidden: 'Hidden',
   selectPhotoForRotation: 'Select photo for rotation',
   settings: 'Settings',
   theme: 'Theme',
@@ -38,6 +43,7 @@ export default {
   dark: 'Dark',
   english: 'English',
   russian: 'Russian',
+  turkish: 'Turkish',
   updates: 'Updates',
   checking: 'Checking…',
   checkForUpdates: 'Check for updates',
@@ -59,3 +65,6 @@ export default {
   angle: 'Angle',
   flipLayer: 'Flip',
 };
+
+export type Translations = typeof en;
+export default en;

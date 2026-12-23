@@ -1,12 +1,14 @@
-import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
+
 import { Pressable, Text, View } from 'react-native';
+
+import { Ionicons } from '@expo/vector-icons';
 
 import { useI18n } from '../contexts/I18nContext';
 import { useTheme } from '../contexts/ThemeContext';
 
 type LanguageOption = {
-  value: 'auto' | 'en' | 'ru';
+  value: 'auto' | 'en' | 'ru' | 'tr';
   label: string;
   flag: string;
   description: string;
@@ -14,7 +16,7 @@ type LanguageOption = {
 
 type LanguageSelectorProps = {
   currentLanguage: string;
-  onLanguageSelect: (language: 'auto' | 'en' | 'ru') => void;
+  onLanguageSelect: (language: 'auto' | 'en' | 'ru' | 'tr') => void;
 };
 
 const LanguageSelector: React.FC<LanguageSelectorProps> = ({ currentLanguage, onLanguageSelect }) => {
@@ -22,24 +24,10 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({ currentLanguage, on
   const { t } = useI18n();
 
   const languageOptions: LanguageOption[] = [
-    {
-      value: 'auto',
-      label: t('auto'),
-      flag: '🌐',
-      description: 'Detect automatically',
-    },
-    {
-      value: 'en',
-      label: t('english'),
-      flag: '🇺🇸',
-      description: 'English',
-    },
-    {
-      value: 'ru',
-      label: t('russian'),
-      flag: '🇷🇺',
-      description: 'Русский',
-    },
+    { value: 'auto', label: t('auto'), flag: '🌐', description: t('auto') },
+    { value: 'en', label: t('english'), flag: '🇺🇸', description: 'English' },
+    { value: 'ru', label: t('russian'), flag: '🇷🇺', description: 'Русский' },
+    { value: 'tr', label: t('turkish'), flag: '🇹🇷', description: 'Türkçe' },
   ];
 
   return (
@@ -75,7 +63,6 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({ currentLanguage, on
           >
             <Text style={{ fontSize: 20 }}>{option.flag}</Text>
           </View>
-          
           <View style={{ flex: 1 }}>
             <Text
               style={{
@@ -86,20 +73,9 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({ currentLanguage, on
             >
               {option.label}
             </Text>
-            <Text
-              style={{
-                color: theme.textSecondary,
-                fontSize: 14,
-                marginTop: 2,
-              }}
-            >
-              {option.description}
-            </Text>
+            <Text style={{ color: theme.textSecondary, fontSize: 14, marginTop: 2 }}>{option.description}</Text>
           </View>
-
-          {currentLanguage === option.value && (
-            <Ionicons name="checkmark-circle" size={24} color={theme.primary} />
-          )}
+          {currentLanguage === option.value && <Ionicons name='checkmark-circle' size={24} color={theme.primary} />}
         </Pressable>
       ))}
     </View>

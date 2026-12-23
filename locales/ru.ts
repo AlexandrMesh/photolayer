@@ -1,4 +1,6 @@
-export default {
+import type { Translations } from './en';
+
+const ru: Translations = {
   appName: 'Наложение фото',
   basePhoto: 'Базовое фото',
   addBasePhoto: 'Добавить базовое фото',
@@ -22,8 +24,13 @@ export default {
   saving: 'Сохранение…',
   saved: 'Сохранено',
   savedMessage: 'Изображение сохранено в галерею.',
+  saveFailed: 'Не удалось сохранить изображение',
+  error: 'Ошибка',
   duplicateLayer: 'Дублировать',
   layerDuplicated: 'Слой скопирован',
+  hideLayer: 'Скрыть',
+  showLayer: 'Показать',
+  layerHidden: 'Скрыт',
   selectPhotoForRotation: 'Выбрать фотографию для поворота',
   settings: 'Настройки',
   theme: 'Тема',
@@ -38,6 +45,7 @@ export default {
   dark: 'Темная',
   english: 'Английский',
   russian: 'Русский',
+  turkish: 'Türkçe',
   updates: 'Обновления',
   checking: 'Проверка…',
   checkForUpdates: 'Проверить обновления',
@@ -59,3 +67,5 @@ export default {
   angle: 'Угол',
   flipLayer: 'Отразить',
 };
+
+export default ru;

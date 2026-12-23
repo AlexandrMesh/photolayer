@@ -2,6 +2,15 @@
 
 ## photolayer / Layers
 
+## 1.0.5
+
+###### 2026-12-23
+
+- [New] Hide or show any overlay without deleting it, then save or share the collage
+- [UI] Share, Save, and Layers sit in one compact bottom row
+- [i18n] Turkish interface (Auto still follows the device language)
+- [Note] JS/UI update; OTA is enough unless a later native bump is required
+
 ## 1.0.4
 
 ###### 2026-12-04

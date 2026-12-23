@@ -36,6 +36,9 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+# screenshot staging (framed Play shots live in store/screenshots/)
+store/screenshots/.raw/
+
 app-example
 
 # generated native folders
